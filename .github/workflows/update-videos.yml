@@ -1,0 +1,32 @@
+# 하루 한 번 유튜브 채널의 최근 영상을 확인해 명함(index.html)을 고칩니다.
+# Actions 탭에서 "Run workflow"를 누르면 바로 실행할 수도 있습니다.
+name: 최근 영상 갱신
+
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 매일 21:00 UTC = 대만 새벽 5시
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 유튜브 최근 영상 반영
+        run: python .github/scripts/update_videos.py
+      - name: 바뀐 게 있으면 올리기
+        run: |
+          if git diff --quiet; then
+            echo "바뀐 영상이 없습니다."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "최근 영상 자동 갱신"
+          git push
