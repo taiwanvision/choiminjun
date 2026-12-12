@@ -118,6 +118,13 @@ button.item{width:100%;border:0;text-align:left;cursor:pointer}
 /* 최근 영상 */
 .rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;margin:0 -18px;padding:2px 18px 4px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
+.rail-nav{display:flex;align-items:center;gap:6px}
+.rail-nav button{width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
+.rail-nav button:disabled{opacity:.35;cursor:default}
+.rail-nav svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;justify-content:center;gap:5px;margin-top:8px}
+.dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .2s,background .2s}
+.dots i.on{width:16px;background:var(--deep)}
 .vid{flex:0 0 72%;scroll-snap-align:start;min-width:0}
 .vid .th{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#ddd}
 .vid .th img{width:100%;height:100%;object-fit:cover}
@@ -232,8 +239,8 @@ footer{margin-top:22px;text-align:center;font-size:11.5px;color:#9aa5a0}
     </section>
 
     <section aria-labelledby="h-video">
-      <div class="h"><h2 id="h-video" data-ko="최근 영상">最新影片</h2><a class="more" href="https://www.youtube.com/@高雄大社基督喜信會/videos" target="_blank" rel="noopener" data-ko="더 보기">更多</a></div>
-      <div class="rail" tabindex="0" aria-label="最新影片">
+      <div class="h"><h2 id="h-video" data-ko="최근 영상">最新影片</h2><div class="rail-nav"><button type="button" id="prev" aria-label="上一部影片"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" id="next" aria-label="下一部影片"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><a class="more" href="https://www.youtube.com/@高雄大社基督喜信會/videos" target="_blank" rel="noopener" data-ko="더 보기">更多</a></div></div>
+      <div class="rail" id="rail" tabindex="0" aria-label="最新影片">
         <!-- VIDEOS:START -->
         <a class="vid" href="https://www.youtube.com/watch?v=kAu3_gwvAO0" target="_blank" rel="noopener">
           <div class="th"><img src="https://i.ytimg.com/vi/kAu3_gwvAO0/hqdefault.jpg" alt="" loading="lazy"></div>
@@ -246,6 +253,7 @@ footer{margin-top:22px;text-align:center;font-size:11.5px;color:#9aa5a0}
           <b data-ko="최민준 목사 취임 감사예배">崔民準牧師 就任感恩禮拜</b><span data-ko="2026년 6월 7일">2026.06.07</span></a>
         <!-- VIDEOS:END -->
       </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
     </section>
 
     <section aria-labelledby="h-worship">
@@ -325,6 +333,22 @@ footer{margin-top:22px;text-align:center;font-size:11.5px;color:#9aa5a0}
     var data={title:document.title,text:tr('崔民準牧師的數位名片','최민준 목사님의 디지털 명함입니다.'),url:URL_CARD};
     if(navigator.share){navigator.share(data).catch(function(){})}else{copy(URL_CARD,tr('已複製名片連結','명함 주소를 복사했습니다'))}
   });
+  // 최근 영상: 화살표·점으로 좌우 넘기기
+  var rail=document.getElementById('rail'),prev=document.getElementById('prev'),next=document.getElementById('next'),dots=document.getElementById('dots');
+  var vids=rail.querySelectorAll('.vid');
+  vids.forEach(function(){dots.appendChild(document.createElement('i'))});
+  function cur(){var w=vids[0]?vids[0].offsetWidth+10:1;return Math.round(rail.scrollLeft/w)}
+  function sync(){var i=cur(),max=rail.scrollWidth-rail.clientWidth-2;
+    prev.disabled=rail.scrollLeft<2;next.disabled=rail.scrollLeft>=max;
+    var last=rail.scrollLeft>=max?vids.length-1:i;
+    dots.querySelectorAll('i').forEach(function(d,k){d.classList.toggle('on',k===last)})}
+  function step(d){var w=vids[0]?vids[0].offsetWidth+10:280;rail.scrollBy({left:d*w,behavior:'smooth'})}
+  prev.addEventListener('click',function(){step(-1)});
+  next.addEventListener('click',function(){step(1)});
+  rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+  rail.addEventListener('scroll',function(){window.requestAnimationFrame(sync)},{passive:true});
+  sync();
+
   try{new QRCode(document.getElementById('qrcode'),{text:URL_CARD,width:192,height:192,colorDark:'#114b42',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
   catch(e){document.getElementById('qrcode').textContent='QR'}
 })();

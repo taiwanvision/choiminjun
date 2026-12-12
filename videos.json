@@ -2,13 +2,63 @@
   "_설명": "명함의 '최근 영상'을 자동으로 채우는 설정. GitHub Actions가 하루 한 번(대만 시간 새벽 5시) 유튜브 채널을 확인해 index.html을 고칩니다.",
   "channel_id": "UCMzaaN9khQWGENzrbreymPg",
   "count": 2,
-  "pinned": ["WpI7nkJlhRk"],
+  "pinned": [
+    "WpI7nkJlhRk"
+  ],
   "titles": {
-    "kAu3_gwvAO0": {"zh": "韓國短宣隊 · Mission in Taiwan", "ko": "한국 단기선교팀 · Mission in Taiwan", "date_zh": "2026.11.23–27", "date_ko": "2026년 11월 23–27일"},
-    "J55HqDbx3-U": {"zh": "2026 感恩節", "ko": "2026 추수감사절", "date_zh": "2026.11.22", "date_ko": "2026년 11월 22일"},
-    "WpI7nkJlhRk": {"zh": "崔民準牧師 就任感恩禮拜", "ko": "최민준 목사 취임 감사예배"},
-    "4B9bYNclqN0": {"zh": "2026 大社基督喜信會 烤肉", "ko": "2026 대사교회 바비큐"},
-    "LCG4Z64GqBA": {"zh": "喜信總會短宣隊活動紀錄", "ko": "희신총회 단기선교팀 활동 기록"},
-    "nz8nRNv_DWQ": {"zh": "2026 母親節活動", "ko": "2026 어머니날 행사"}
+    "kAu3_gwvAO0": {
+      "zh": "韓國短宣隊 · Mission in Taiwan",
+      "ko": "한국 단기선교팀 · Mission in Taiwan",
+      "date_zh": "2026.11.23–27",
+      "date_ko": "2026년 11월 23–27일"
+    },
+    "J55HqDbx3-U": {
+      "zh": "2026 感恩節",
+      "ko": "2026 추수감사절",
+      "date_zh": "2026.11.22",
+      "date_ko": "2026년 11월 22일"
+    },
+    "WpI7nkJlhRk": {
+      "zh": "崔民準牧師 就任感恩禮拜",
+      "ko": "최민준 목사 취임 감사예배"
+    },
+    "4B9bYNclqN0": {
+      "zh": "2026 中秋節 BBQ",
+      "ko": "2026 추석 바비큐"
+    },
+    "LCG4Z64GqBA": {
+      "zh": "喜信總會短宣隊 活動紀錄",
+      "ko": "희신총회 단기선교팀 활동 기록",
+      "date_zh": "2026.08.12–13",
+      "date_ko": "2026년 8월 12–13일"
+    },
+    "nz8nRNv_DWQ": {
+      "zh": "2026 母親節活動",
+      "ko": "2026 어머니날 행사"
+    },
+    "FkPaspCEZmI": {
+      "zh": "KIKI 音樂學校",
+      "ko": "KIKI 음악학교"
+    },
+    "vUDmUGGAbSA": {
+      "zh": "2026年8月12日",
+      "ko": "2026년 8월 12일"
+    },
+    "fjEddpUQokg": {
+      "zh": "2026年7月18日",
+      "ko": "2026년 7월 18일"
+    },
+    "Oa3JAAWMALE": {
+      "zh": "音樂教室",
+      "ko": "음악교실"
+    },
+    "9mAe5tIEvio": {
+      "zh": "學生成果發表",
+      "ko": "학생 발표회"
+    },
+    "8KxEimIvgmE": {
+      "zh": "創世紀",
+      "ko": "창세기"
+    }
   }
 }
