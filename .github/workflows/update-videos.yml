@@ -1,10 +1,10 @@
-# 하루 한 번 유튜브 채널의 최근 영상을 확인해 명함(index.html)을 고칩니다.
+# 일주일에 한 번 유튜브 채널의 최근 영상을 확인해 명함(index.html)을 고칩니다.
 # Actions 탭에서 "Run workflow"를 누르면 바로 실행할 수도 있습니다.
 name: 최근 영상 갱신
 
 on:
   schedule:
-    - cron: "0 21 * * *"   # 매일 21:00 UTC = 대만 새벽 5시
+    - cron: "0 21 * * 0"   # 매주 일요일 21:00 UTC = 대만 월요일 새벽 5시
   workflow_dispatch:
 
 permissions:

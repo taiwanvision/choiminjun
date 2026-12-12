@@ -1,5 +1,5 @@
 {
-  "_설명": "명함의 '최근 영상'을 자동으로 채우는 설정. GitHub Actions가 하루 한 번(대만 시간 새벽 5시) 유튜브 채널을 확인해 index.html을 고칩니다.",
+  "_설명": "명함의 '최근 영상'을 자동으로 채우는 설정. GitHub Actions가 일주일에 한 번(대만 시간 월요일 새벽 5시) 유튜브 채널을 확인해 index.html을 고칩니다.",
   "channel_id": "UCMzaaN9khQWGENzrbreymPg",
   "count": 2,
   "pinned": [
